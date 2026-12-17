@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "build": "nest build",
+    "postinstall": "prisma generate",
+    "vercel-build": "prisma generate && nest build",
     "test": "jest",
     "start": "nest start",
     "start:dev": "nest start --watch",
