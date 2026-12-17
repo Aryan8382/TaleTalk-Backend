@@ -38,7 +38,9 @@ import { BillingModule } from './billing/billing.module';
       envFilePath: process.env.ENV_FILE ? [process.env.ENV_FILE, '.env'] : ['.env'],
     }),
     ServeStaticModule.forRoot({
-      rootPath: join(process.cwd(), 'uploads'),
+      rootPath: process.env.VERCEL
+        ? '/tmp/uploads'
+        : join(process.cwd(), 'uploads'),
       serveRoot: '/uploads',
     }),
     CommonModule,

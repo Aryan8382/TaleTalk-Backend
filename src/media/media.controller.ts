@@ -22,7 +22,9 @@ import { SubscriptionGuard } from '../billing/subscription.guard';
 import { CurrentUser } from '../common/decorators/current-user.decorator';
 import { generateSafeFilename, secureFileFilter } from '../common/file-upload.util';
 
-const uploadDir = join(process.cwd(), 'uploads', 'media');
+const uploadDir = process.env.VERCEL
+  ? '/tmp/uploads/media'
+  : join(process.cwd(), 'uploads', 'media');
 if (!existsSync(uploadDir)) mkdirSync(uploadDir, { recursive: true });
 
 @ApiTags('Media')

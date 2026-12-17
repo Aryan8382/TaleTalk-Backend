@@ -16,7 +16,9 @@ import { RolesGuard } from '../common/guards/roles.guard';
 import { SubscriptionGuard } from '../billing/subscription.guard';
 import { generateSafeFilename, secureFileFilter } from '../common/file-upload.util';
 
-const uploadDir = join(process.cwd(), 'uploads');
+const uploadDir = process.env.VERCEL
+  ? '/tmp/uploads'
+  : join(process.cwd(), 'uploads');
 if (!existsSync(uploadDir)) mkdirSync(uploadDir, { recursive: true });
 
 @ApiTags('Upload')
