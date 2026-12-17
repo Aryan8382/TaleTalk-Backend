@@ -1,0 +1,11 @@
+﻿node_modules/
+dist/
+.env
+.env.staging
+.env.local
+.env.*.local
+*.log
+coverage/
+uploads/
+.DS_Store
+*.tsbuildinfo
